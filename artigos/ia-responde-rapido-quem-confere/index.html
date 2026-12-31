@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>A IA responde em segundos. Quem confere se está certo?</title>
+<meta name="description" content="Modelos de IA já escrevem consultas que rodam sem erro e devolvem o número errado. O que muda o resultado é o preparo dos dados, e isso se aprende.">
+<link rel="canonical" href="https://vitorchavernue.github.io/artigos/ia-responde-rapido-quem-confere/">
+<link rel="alternate" hreflang="pt-BR" href="https://vitorchavernue.github.io/artigos/ia-responde-rapido-quem-confere/"><link rel="alternate" hreflang="en" href="https://vitorchavernue.github.io/en/articles/ai-answers-in-seconds-who-checks/"><link rel="alternate" hreflang="x-default" href="https://vitorchavernue.github.io/artigos/ia-responde-rapido-quem-confere/">
+<meta property="og:type" content="article"><meta property="og:title" content="A IA responde em segundos. Quem confere se está certo?"><meta property="og:description" content="Modelos de IA já escrevem consultas que rodam sem erro e devolvem o número errado. O que muda o resultado é o preparo dos dados, e isso se aprende."><meta property="og:url" content="https://vitorchavernue.github.io/artigos/ia-responde-rapido-quem-confere/">
+<link rel="alternate" type="application/rss+xml" title="Artigos" href="../../artigos/feed.xml">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "A IA responde em segundos. Quem confere se está certo?", "description": "Modelos de IA já escrevem consultas que rodam sem erro e devolvem o número errado. O que muda o resultado é o preparo dos dados, e isso se aprende.", "datePublished": "2026-12-29", "inLanguage": "pt-BR", "url": "https://vitorchavernue.github.io/artigos/ia-responde-rapido-quem-confere/", "author": {"@type": "Person", "name": "Vitor Chavernue", "url": "https://vitorchavernue.github.io/", "sameAs": ["https://www.linkedin.com/in/vitorchavernue/", "https://github.com/vitorchavernue"]}}</script>
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="../../icon.svg" type="image/svg+xml">
+<link rel="preload" href="../../fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../style.css">
+</head>
+<body>
+<a class="skip" href="#v-article-pt-main">Ir para o conteúdo</a><header class="top"><div class="wrap"><a class="name" href="../../">Vitor Chavernue</a><nav class="menu"><a href="../../artigos/">Artigos</a><a href="../../conceitos/">Conceitos</a><a href="../../#open">Projetos abertos</a><a href="../../trajetoria/">Trajetória</a><a href="#end">Contato</a></nav><a class="lang" href="../../en/articles/ai-answers-in-seconds-who-checks/" hreflang="en">English</a></div></header>
+<main id="v-article-pt-main" class="wrap post"><p class="stack"><a href="../../artigos/">Artigos</a></p><h1>A IA responde em segundos. Quem confere se está certo?</h1>
+<p class="lede">Modelos de IA já escrevem consultas que rodam sem erro e devolvem o número errado. O que muda o resultado é o preparo dos dados, e isso se aprende.</p><p class="stack">Vitor Chavernue, <time datetime="2026-12-29">29 de dezembro de 2026</time>, 7 min de leitura</p>
+<div class="text"><p>Alguém da diretoria pergunta ao assistente de IA quanto a loja vendeu no trimestre. A resposta chega em segundos, bem escrita, com um número redondo. Ninguém na sala sabe que o número está errado, porque nada deu erro.</p>
+<p>Esse é um risco sério na área de dados. Uma consulta quebrada avisa. Uma consulta que roda e soma a coisa errada não avisa ninguém.</p>
+<h2>O problema aparece em teste</h2>
+<p>Em 2026, dois pesquisadores fizeram 99 perguntas de negócio a três modelos de IA de ponta, sobre um banco de varejo com 25 tabelas. Quando os modelos viam só a estrutura das tabelas, acertavam perto da metade. Quando recebiam também um documento curto, de cerca de 4 KB, explicando o que cada dado significa, passavam de dois terços.</p>
+<figure class="chart" role="img" aria-label="Acerto dos três modelos. Só com a estrutura das tabelas: 50,5%, 46,5% e 45,5%. Com o documento de contexto: 67,7%, 68,7% e 68,7%.">
+<p class="cap">Respostas certas em 99 perguntas de negócio</p>
+<div class="row"><b>Modelo 1</b><i style="--v:50.5%"><span>50,5%</span></i><i class="on" style="--v:67.7%"><span>67,7%</span></i></div>
+<div class="row"><b>Modelo 2</b><i style="--v:46.5%"><span>46,5%</span></i><i class="on" style="--v:68.7%"><span>68,7%</span></i></div>
+<div class="row"><b>Modelo 3</b><i style="--v:45.5%"><span>45,5%</span></i><i class="on" style="--v:68.7%"><span>68,7%</span></i></div>
+<p class="key"><span>Só a estrutura das tabelas</span><span class="on">Com o documento de contexto</span></p>
+</figure>
+
+<p>Duas leituras importam aqui. A primeira é que trocar de modelo quase não mudou o resultado; explicar os dados mudou. A segunda é que, mesmo com a explicação, cerca de três em cada dez respostas continuaram erradas.</p>
+<p>Uma ressalva: os autores trabalham em uma empresa que vende esse tipo de camada de contexto, e o teste usou um banco só. Vale como sinal, não como regra.</p>
+<h2>Como o número errado nasce</h2>
+<p>Dois exemplos dos meus projetos abertos, com código no GitHub.</p>
+<p><strong>A venda que aparece duas vezes.</strong> Trabalhei com os dados públicos de Google Analytics de uma loja online. Havia 5.692 eventos de compra no período. Só que 335 eram repetidos e 906 não tinham número de pedido. Depois da limpeza, sobraram 4.451 pedidos. Quem conta as compras direto na tabela bruta acha 28% a mais.</p>
+<p>Esta é a consulta mais óbvia para quem só conhece os nomes das colunas. Ela roda e devolve 5.692:</p>
+<pre><code>SELECT COUNT(*) AS compras
+FROM eventos
+WHERE event_name = 'purchase'
+</code></pre>
+<p>E esta é a consulta de quem sabe o que é um pedido. Ela devolve 4.451:</p>
+<pre><code>SELECT COUNT(DISTINCT transaction_id) AS pedidos
+FROM eventos
+WHERE event_name = 'purchase'
+  AND transaction_id IS NOT NULL
+</code></pre>
+<p>A diferença são duas linhas de SQL e uma decisão. As 906 compras sem número podem até ser vendas reais, mas não há como saber se alguma está repetida. Eu preferi deixar de fora e informar quantas são. Outra empresa pode decidir diferente. O que não pode é a IA decidir sozinha, sem contar a ninguém.</p>
+<p><strong>A meta que não é igual para todos.</strong> Em um projeto de atendimento com dados sintéticos, um parceiro tinha 88% de nível de serviço. Parece ótimo. Mas o contrato dele pede 90%, e o de outros pede menos. A resposta certa para "quem está fora da meta?" depende de uma tabela de contratos. Se a IA não sabe que essa tabela existe, ela compara todos com a mesma régua e erra sem perceber.</p>
+<p>Nos dois casos a IA não falhou em programação. Faltou alguém ter dito o que é um pedido e o que é uma meta.</p>
+<h2>O documento que falta em quase toda empresa</h2>
+<p>O que ajudou os modelos no teste foi um texto comum, escrito por alguém que conhecia os dados. Para os dois exemplos acima, ele começaria assim:</p>
+<pre><code>Pedido
+  Uma compra com número de pedido. Conte cada número uma vez só.
+  Compras sem número ficam fora do total e são informadas à parte.
+
+Nível de serviço
+  Contatos atendidos dentro do limite de espera do contrato.
+  O limite e a meta mudam por parceiro e por canal.
+  Sempre cruze com a tabela de contratos. Nunca use uma meta única.
+
+Cuidados
+  A tabela de estoque é uma foto do dia. Não some dias diferentes.
+  Faturamento usa a data do pedido, não a data da entrega.
+</code></pre>
+<p>Repare que quase nada disso é técnico. São acordos entre áreas que hoje moram na cabeça de duas ou três pessoas. Escrever esse documento costuma revelar o problema antigo: vendas e financeiro usam a mesma palavra para números diferentes.</p>
+<p>O cuidado com o estoque veio do próprio teste. Um dos erros descritos pelos autores foi somar fotos de estoque de datas diferentes. A conta fecha, o total é enorme e não significa nada.</p>
+<p>O texto sozinho tem limite. Ele orienta, mas não obriga. Para os números que vão para a diretoria, para o banco ou para o auditor, a definição precisa virar uma medida pronta no modelo de dados, que a IA consulta em vez de recalcular. O texto serve para explorar; a medida pronta serve para decidir.</p>
+<h2>O que o mercado está vendo</h2>
+<p>No mundo, a consultoria Gartner previu em 2025 que 60% dos projetos de IA sem dados preparados seriam abandonados até o fim de 2026. É uma previsão, não uma medição, e vale só para quem não preparou os dados. Na mesma pesquisa, 63% das organizações não tinham, ou não sabiam se tinham, as práticas certas de gestão de dados para IA.</p>
+<p>Entre quem trabalha com dados, o relatório anual da dbt Labs, com 363 profissionais, mostra o desequilíbrio: 72% dão prioridade a usar IA para escrever código, e só 24% para testar e monitorar as cargas. Ao mesmo tempo, 71% se preocupam com respostas erradas chegando a quem decide.</p>
+<p>No Brasil, a pesquisa TIC Empresas, do Cetic.br, mostra que o uso de IA passou de 13% para 17% das empresas com dez ou mais pessoas entre 2024 e 2025. Nas grandes, chega a 50%. Entre as grandes que ainda não usam, 36% citam falta de gente capacitada e 28% citam a disponibilidade ou a qualidade dos dados.</p>
+<p>Ou seja: a ferramenta está acessível. O que falta é dado confiável e gente que saiba prepará-lo.</p>
+<h2>O que vale a pena aprender agora</h2>
+<p>Escrever SQL do zero vale menos do que valia. Saber se o resultado está certo vale mais. Para quem trabalha com dados, eu colocaria a energia em cinco pontos:</p>
+<ol>
+<li><strong>Definir antes de calcular.</strong> Escrever, em uma frase, o que conta como venda, cliente ativo ou atraso. E guardar isso onde a IA consiga ler.</li>
+<li><strong>Modelar bem.</strong> Tabelas com uma linha por pedido, nomes claros e chaves que funcionam reduzem o espaço para erro, de gente e de máquina.</li>
+<li><strong>Testar os dados, não só o código.</strong> Total igual ao da origem, chave sem repetição, valor dentro do esperado. Se falhar, o número não sai.</li>
+<li><strong>Controlar o acesso.</strong> Um assistente que lê tudo também mostra tudo. A permissão precisa valer para a pergunta feita em português, não só para o relatório.</li>
+<li><strong>Usar IA no próprio trabalho, com revisão.</strong> Ela acelera código, documentação e testes. A conferência continua sendo de quem assina.</li>
+</ol>
+<h2>Por onde uma empresa pode começar</h2>
+<p>Não precisa de um projeto grande. Escolha dez perguntas que a diretoria faz todo mês e responda cada uma à mão, com o número conferido. Esse é o seu gabarito.</p>
+<p>Depois faça as mesmas dez perguntas à IA, cada uma escrita de três jeitos, porque as pessoas não perguntam igual. Compare com o gabarito e separe os erros por causa:</p>
+<ul>
+<li><strong>Definição:</strong> ninguém escreveu o que a palavra significa.</li>
+<li><strong>Modelo:</strong> a tabela mistura coisas diferentes ou repete linhas.</li>
+<li><strong>Acesso:</strong> a resposta mostrou algo que aquela pessoa não deveria ver.</li>
+<li><strong>Pergunta ambígua:</strong> a IA deveria ter perguntado de volta em vez de responder.</li>
+</ul>
+<p>Corrija, repita o teste e só então abra para mais gente. Guarde as dez perguntas: elas viram o teste que roda toda vez que alguém muda uma tabela ou troca o modelo de IA.</p>
+<p>No fim, você sabe duas coisas que nenhuma apresentação de fornecedor conta: em quais perguntas dá para confiar e quanto falta para as outras.</p>
+<h2>Fontes</h2>
+<ul>
+<li><a href="https://arxiv.org/pdf/2604.25149">Semantic Layers for Reliable LLM-Powered Data Analytics</a>, Rumiantsau e Fokeev, 2026</li>
+<li><a href="https://www.gartner.com/en/newsroom/press-releases/2025-02-26-lack-of-ai-ready-data-puts-ai-projects-at-risk">Lack of AI-Ready Data Puts AI Projects at Risk</a>, Gartner, fevereiro de 2025</li>
+<li><a href="https://www.getdbt.com/resources/state-of-analytics-engineering-2026">2026 State of Analytics Engineering Report</a>, dbt Labs, abril de 2026</li>
+<li><a href="https://cetic.br/media/docs/publicacoes/2/pt-br/20260831091311/TIC_EMPRESAS_2025_PT_LIVRO.pdf">TIC Empresas 2025</a>, Cetic.br, 2026</li>
+<li>Projetos abertos: <a href="https://github.com/vitorchavernue/ecommerce-product-analytics-bigquery">loja online</a> e <a href="https://github.com/vitorchavernue/contact-center-sla-powerbi">atendimento</a></li>
+</ul></div></main>
+<footer class="end" id="end"><div class="wrap"><h2>Vamos falar de dados</h2><p>Dúvida sobre um artigo, sugestão de tema ou conversa sobre a área: me escreva. Respondo em português e inglês.</p><ul class="reach"><li><b>WhatsApp</b><a href="https://wa.me/5511925247085?text=Ol%C3%A1%2C%20Vitor.%20Vi%20seu%20site%20sobre%20dados%20e%20quero%20conversar.">+55 11 92524-7085</a></li><li><b>E-mail</b><a href="mailto:vitor.chavernue@gmail.com">vitor.chavernue@gmail.com</a></li><li><b>Perfis</b><span><a href="https://www.linkedin.com/in/vitorchavernue/">LinkedIn</a> <a href="https://github.com/vitorchavernue">GitHub</a></span></li></ul><small>Vitor Chavernue, Barueri, São Paulo. Este site não usa cookies nem rastreia visitantes. As marcas citadas pertencem aos seus donos.</small></div></footer>
+<script src="../../site.js"></script>
+</body>
+</html>
